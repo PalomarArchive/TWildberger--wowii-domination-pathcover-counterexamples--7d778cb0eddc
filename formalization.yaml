@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: 'Written on the Wall II: Machine-Verified Disproofs of Domination and Path-Cover Conjectures 234, 248, and 264'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of counterexample disproofs for three
+    total-domination, eccentricity/center, and path-cover conjectures from Ermelinda DeLaVina's
+    Written on the Wall II (Graffiti.pc) collection, matching
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture{234,248,264}.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Domination,Eccentricity,PathCover}.lean
+    verbatim: Conjecture 234 (15-vertex 3-branch tree with periphery eccentricity ecc(B) = 7,
+    modemin = 1, and gamma_t <= 6), Conjecture 248 (16-vertex girth-6 unicyclic graph with 10
+    pendant leaves attached to one 6-cycle vertex satisfying path cover number p(G) >= 9 so
+    sqrt(2 p(G)) >= sqrt(18) > 4 >= gamma_t), and Conjecture 264 (17-vertex 3-branch tree with
+    center average distance 21/8, periphery average distance 31/7, floor(21/8 + 31/7) = 7, and
+    gamma_t <= 6).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C69'
+  - '05C05'
+  - '05C12'
+  - '05C38'
+  - '68V20'
+sources:
+- title: 'Written on the Wall II: Conjectures of Graffiti.pc'
+  authors:
+  - Ermelinda DeLaVina
+  type: web
+  relationship: formalizes
+  id: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  location: 'Conjectures 234, 248, and 264'
+  note: >-
+    Records Graffiti.pc total-domination conjectures 234, 248, and 264, each closed by explicit
+    finite graph counterexamples.
+status:
+  scope: >-
+    Complete unconditional disproofs of WrittenOnTheWallII.GraphConjecture234.conjecture234,
+    WrittenOnTheWallII.GraphConjecture248.conjecture248, and
+    WrittenOnTheWallII.GraphConjecture264.conjecture264 over stock Mathlib v4.36.0 (0 placeholders,
+    0 custom axioms, 0 compiler trust escapes).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, external leanchecker --fresh Solution replay, and
+      comparator.json multi-kernel configuration.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature alignment with
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture{234,248,264}.lean, non-vacuous sInf lower
+    bounds via explicit witness covers and dominating sets, and standard axiom footprint [propext,
+    Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: WrittenOnTheWallII
+  statements:
+  - source: 'DeLaVina WOWII Conjecture 234 disproof (gamma_t(G) >= ecc(B) / modemin(G) fails on a 15-vertex tree)'
+    lean: WrittenOnTheWallII.GraphConjecture234.conjecture234
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 15-vertex 3-branch tree on Fin 15 with periphery B = {4, 5, 6, 11}, ecc(B) >= 7
+      witnessed at leaf 14, equal top degree frequencies f(1) = f(2) = 6 giving modemin = 1, and
+      total dominating set {2, 3, 8, 10, 12, 13} (gamma_t <= 6 < 7).
+  - source: 'DeLaVina WOWII Conjecture 248 disproof (gamma_t(G) >= sqrt(2 p(G)) for girth >= 6)'
+    lean: WrittenOnTheWallII.GraphConjecture248.conjecture248
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits the 16-vertex unicyclic graph of a 6-cycle with 10 pendant leaves attached to vertex
+      0 (bipartite and C_4-free so girth >= 6), proves every simple path contains pendant leaves
+      only as endpoints (<= 2 if 0 lies on the path and <= 1 otherwise, yielding p(G) >= 9), and
+      bounds gamma_t <= 4 < sqrt(18) via {0, 1, 3, 4}.
+  - source: 'DeLaVina WOWII Conjecture 264 disproof (gamma_t(G) >= floor(avg(C) + avg(B)) fails on a 17-vertex tree)'
+    lean: WrittenOnTheWallII.GraphConjecture264.conjecture264
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 17-vertex 3-branch tree on Fin 17 with center C = {0} (average distance 42/16 =
+      21/8), periphery B = {4, 5, 9} (average distance 62/14 = 31/7), floor(21/8 + 31/7) = 7, and
+      total dominating set {2, 3, 7, 8, 10, 11} (gamma_t <= 6 < 7).
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, and Ermelinda DeLaVina.

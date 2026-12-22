@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture234.conjecture234",
+    "WrittenOnTheWallII.GraphConjecture248.conjecture248",
+    "WrittenOnTheWallII.GraphConjecture264.conjecture264"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
